@@ -1,0 +1,12 @@
+{
+ "credit": "Music by Kevin MacLeod (incompetech.com)",
+ "licence": "CC BY 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "tracks": [
+  { "title": "Smooth Lovin", "file": "smooth-lovin.mp3" },
+  { "title": "Dreamy Flashback", "file": "dreamy-flashback.mp3" },
+  { "title": "Slow Burn", "file": "slow-burn.mp3" },
+  { "title": "Night on the Docks", "file": "night-on-the-docks.mp3" },
+  { "title": "Just As Soon", "file": "just-as-soon.mp3" }
+ ]
+}
