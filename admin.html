@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Gallery admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:640px;margin:auto;padding:16px}input,button{font:inherit;padding:6px;margin:3px}.r{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid #8886;padding:8px 0}img{width:64px;height:64px;object-fit:cover}</style></head><body>
+<h1>Gallery admin</h1>
+<p><a href="index.html">Back to the gallery</a></p>
+<div id="login"><input id="repo" placeholder="username/art-gallery"><input id="tok" type="password" placeholder="GitHub token"><button id="go">Sign in</button></div>
+<div id="app" hidden><p>The first drawing hangs on the end wall.</p><div id="list"></div><p><label><b>Upload pictures from your device</b> <input id="add" type="file" accept="image/*" multiple></label></p><button id="save">Save changes</button></div>
+<p id="msg" role="status"></p>
+<script>
+const $=i=>document.getElementById(i);let art=[],gone=[];
+const say=t=>$('msg').textContent=t;
+async function api(path,method='GET',body){const r=await fetch(`https://api.github.com/repos/${$('repo').value.trim()}${path}`,{method,cache:'no-store',headers:{Authorization:'Bearer '+$('tok').value.trim(),Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});if(!r.ok)throw Error((await r.json()).message);return r.json()}
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+function draw(){$('list').replaceChildren(...art.map((a,i)=>{const d=document.createElement('div');d.className='r';const im=new Image();im.src=a[3]||a[1];d.append(im);
+for(const [k,ph] of[[0,'Title'],[2,'Details']]){const n=document.createElement('input');n.value=a[k];n.placeholder=ph;n.oninput=()=>a[k]=n.value;d.append(n)}
+for(const [label,fn] of[['Move down',()=>i<art.length-1&&art.splice(i+1,0,...art.splice(i,1))],['Move up',()=>i&&art.splice(i-1,0,...art.splice(i,1))],['Remove',()=>{if(!a[3])gone.push(a[1]);art.splice(i,1)}]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{fn();draw()};d.append(b)}return d}))}
+$('go').onclick=async()=>{try{const me=await api('');if(!me.permissions?.push)throw Error('This token can’t edit that repository');art=JSON.parse(unb64((await api('/contents/art.json')).content));localStorage.setItem('galleryAdmin','yes');$('app').hidden=false;$('login').hidden=true;draw();say('')}catch(e){say('Sign-in failed: '+e.message)}};
+$('add').onchange=async e=>{for(const f of e.target.files){const i=await createImageBitmap(f),k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);art.push([f.name.replace(/\.\w+$/,''),`art/${Date.now()}-${art.length}.jpg`,'',c.toDataURL('image/jpeg',.9)])}e.target.value='';draw()};
+$('save').onclick=async()=>{$('save').disabled=true;say('Saving…');try{for(const a of art)if(a[3]){await api('/contents/'+a[1],'PUT',{message:'Add drawing',content:a[3].split(',')[1]});a.length=3}
+const cur=await api('/contents/art.json');await api('/contents/art.json','PUT',{message:'Update gallery',sha:cur.sha,content:b64(JSON.stringify(art.map(a=>a.slice(0,3)),null,1))});
+while(gone.length){const f=await api('/contents/'+gone[0]);await api('/contents/'+gone[0],'DELETE',{message:'Remove drawing',sha:f.sha});gone.shift()}
+draw();say('Saved. The public gallery updates in a minute or two.')}catch(e){say('Couldn’t save: '+e.message+'. Try again.')}$('save').disabled=false};
+</script></body></html>
