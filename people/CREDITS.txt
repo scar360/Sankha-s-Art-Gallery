@@ -1,0 +1,17 @@
+Visitor figures and animations in this folder are converted from the Microsoft Rocketbox Avatar Library
+(https://github.com/microsoft/Microsoft-Rocketbox), MIT License. See LICENSE-Rocketbox.md.
+Figures in use (listed in people.json; six are picked at random on each visit):
+  f4 Female_Party_02, f5 Female_Adult_11, f6 Female_Adult_15, f7 Female_Adult_03, f8 Business_Female_01,
+  m1 Male_Adult_02, m2 Male_Adult_12, m3 Male_Adult_08.
+The files f1*, f2*, f3* (Female_Adult_05, 09, 13) are the earlier women; the page no longer loads them and they can be deleted.
+
+The chameleon is drawn by the page's own code; it uses no outside files.
+The plants (orchids, peace lily, anthurium, bird of paradise, palms, snake plant) are also drawn by the page's own code; they use no outside files.
+
+The parquet floor in ../tex (parquet_*.webp) is "Herringbone Parquet" from Poly Haven (https://polyhaven.com), CC0.
+The older files ../tex/floor_*.webp ("Laminate Floor 02", Poly Haven, CC0) are used only by the earlier versions kept in ../backup.
+
+Music in ../music: tracks by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0:
+https://creativecommons.org/licenses/by/4.0/ . Tracks: Smooth Lovin, Dreamy Flashback, Slow Burn, Night on the Docks - Sax, Just As Soon.
+The credit line shown at the bottom of the gallery page must stay while these tracks are used.
+To change the music, edit music/playlist.json.
